@@ -1,0 +1,158 @@
+{
+  "config": {
+    "hv_model": "MAP",
+    "dim": 10000,
+    "pad_words": false,
+    "remove_stopwords": true,
+    "seed": 42,
+    "passages": {
+      "len": 120,
+      "overlap": 30
+    },
+    "retriever": {
+      "top_k": 10
+    },
+    "device": "cpu",
+    "block_size": null
+  },
+  "environment": {
+    "python": "3.10.0",
+    "platform": "Windows-10-10.0.26100-SP0",
+    "cpu_logical_count": 20,
+    "ram_total_bytes": 137194815488,
+    "torch": "2.8.0+cu126",
+    "torchhd": "5.8.4",
+    "spacy": "3.8.7",
+    "dataset": "allenai/scifact"
+  },
+  "stages": [
+    {
+      "stage": "build_tokenizer",
+      "time_sec": 0.525006,
+      "cpu_avg_total_pct": 2.505,
+      "cpu_peak_total_pct": 5.01,
+      "cpu_avg_raw_pct": 50.1,
+      "cpu_peak_raw_pct": 100.2,
+      "rss_avg_bytes": 633008128,
+      "rss_peak_bytes": 659726336,
+      "os_peak_bytes": 665751552,
+      "samples": 2,
+      "sample_interval_sec": 0.25
+    },
+    {
+      "stage": "load_scifact",
+      "time_sec": 11.828511,
+      "cpu_avg_total_pct": 0.121,
+      "cpu_peak_total_pct": 2.5,
+      "cpu_avg_raw_pct": 2.422,
+      "cpu_peak_raw_pct": 50.0,
+      "rss_avg_bytes": 660225410,
+      "rss_peak_bytes": 671649792,
+      "os_peak_bytes": 678252544,
+      "samples": 45,
+      "sample_interval_sec": 0.25
+    },
+    {
+      "stage": "init_hv_table",
+      "time_sec": 0.260546,
+      "cpu_avg_total_pct": 0.0,
+      "cpu_peak_total_pct": 0.0,
+      "cpu_avg_raw_pct": 0.0,
+      "cpu_peak_raw_pct": 0.0,
+      "rss_avg_bytes": 678264832,
+      "rss_peak_bytes": 678264832,
+      "os_peak_bytes": 688656384,
+      "samples": 1,
+      "sample_interval_sec": 0.25
+    },
+    {
+      "stage": "build_passages",
+      "time_sec": 3.825675,
+      "cpu_avg_total_pct": 4.508,
+      "cpu_peak_total_pct": 5.31,
+      "cpu_avg_raw_pct": 90.153,
+      "cpu_peak_raw_pct": 106.2,
+      "rss_avg_bytes": 705794321,
+      "rss_peak_bytes": 710680576,
+      "os_peak_bytes": 711770112,
+      "samples": 15,
+      "sample_interval_sec": 0.25
+    },
+    {
+      "stage": "encode_passages",
+      "time_sec": 46.300921,
+      "cpu_avg_total_pct": 4.857,
+      "cpu_peak_total_pct": 5.31,
+      "cpu_avg_raw_pct": 97.137,
+      "cpu_peak_raw_pct": 106.2,
+      "rss_avg_bytes": 752503256,
+      "rss_peak_bytes": 792911872,
+      "os_peak_bytes": 793174016,
+      "samples": 182,
+      "sample_interval_sec": 0.25
+    },
+    {
+      "stage": "encode_queries",
+      "time_sec": 2.787484,
+      "cpu_avg_total_pct": 4.355,
+      "cpu_peak_total_pct": 5.31,
+      "cpu_avg_raw_pct": 87.109,
+      "cpu_peak_raw_pct": 106.2,
+      "rss_avg_bytes": 804988369,
+      "rss_peak_bytes": 816103424,
+      "os_peak_bytes": 818266112,
+      "samples": 11,
+      "sample_interval_sec": 0.25
+    },
+    {
+      "stage": "map_relevance",
+      "time_sec": 0.264568,
+      "cpu_avg_total_pct": 0.0,
+      "cpu_peak_total_pct": 0.0,
+      "cpu_avg_raw_pct": 0.0,
+      "cpu_peak_raw_pct": 0.0,
+      "rss_avg_bytes": 818262016,
+      "rss_peak_bytes": 818262016,
+      "os_peak_bytes": 818343936,
+      "samples": 1,
+      "sample_interval_sec": 0.25
+    },
+    {
+      "stage": "retrieve_eval",
+      "time_sec": 0.261509,
+      "cpu_avg_total_pct": 0.0,
+      "cpu_peak_total_pct": 0.0,
+      "cpu_avg_raw_pct": 0.0,
+      "cpu_peak_raw_pct": 0.0,
+      "rss_avg_bytes": 818368512,
+      "rss_peak_bytes": 818368512,
+      "os_peak_bytes": 916393984,
+      "samples": 1,
+      "sample_interval_sec": 0.25
+    }
+  ],
+  "results": {
+    "retriever": {
+      "top_k": 10,
+      "metrics": {
+        "binary": {
+          "bipolar": {
+            "recall@10": 0.7564935064935064,
+            "mrr@10": 0.39366238919810337,
+            "ndcg@10": 0.4806395221569944
+          }
+        }
+      }
+    },
+    "counts": {
+      "pairs": 616,
+      "passages": 2005,
+      "dim": 10000
+    }
+  },
+  "artifacts": {
+    "metrics_csv": "runs\\hyp_randidx_geom\\csv\\h1_pad_false_MAP_stop_true.csv",
+    "log_file": "runs\\hyp_randidx_geom\\logs\\h1_pad_false_MAP_stop_true.log",
+    "report_json": "runs\\hyp_randidx_geom\\reports\\h1_pad_false_MAP_stop_true.json"
+  }
+}

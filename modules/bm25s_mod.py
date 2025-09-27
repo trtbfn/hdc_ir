@@ -391,3 +391,4 @@ def retrieve(out_index: str, queries: List[Tuple[str, str]], top_k: int, params:
         results.append(hits)
     return results
 
+

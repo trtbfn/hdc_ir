@@ -1,0 +1,158 @@
+{
+  "config": {
+    "hv_model": "BSBC",
+    "dim": 10000,
+    "pad_words": true,
+    "remove_stopwords": true,
+    "seed": 42,
+    "passages": {
+      "len": 120,
+      "overlap": 30
+    },
+    "retriever": {
+      "top_k": 10
+    },
+    "device": "cpu",
+    "block_size": 64
+  },
+  "environment": {
+    "python": "3.10.0",
+    "platform": "Windows-10-10.0.26100-SP0",
+    "cpu_logical_count": 20,
+    "ram_total_bytes": 137194815488,
+    "torch": "2.8.0+cu126",
+    "torchhd": "5.8.4",
+    "spacy": "3.8.7",
+    "dataset": "allenai/scifact"
+  },
+  "stages": [
+    {
+      "stage": "build_tokenizer",
+      "time_sec": 0.514797,
+      "cpu_avg_total_pct": 2.655,
+      "cpu_peak_total_pct": 5.31,
+      "cpu_avg_raw_pct": 53.1,
+      "cpu_peak_raw_pct": 106.2,
+      "rss_avg_bytes": 632276992,
+      "rss_peak_bytes": 656965632,
+      "os_peak_bytes": 666406912,
+      "samples": 2,
+      "sample_interval_sec": 0.25
+    },
+    {
+      "stage": "load_scifact",
+      "time_sec": 9.731095,
+      "cpu_avg_total_pct": 0.072,
+      "cpu_peak_total_pct": 0.88,
+      "cpu_avg_raw_pct": 1.432,
+      "cpu_peak_raw_pct": 17.6,
+      "rss_avg_bytes": 660679929,
+      "rss_peak_bytes": 662360064,
+      "os_peak_bytes": 679968768,
+      "samples": 37,
+      "sample_interval_sec": 0.25
+    },
+    {
+      "stage": "init_hv_table",
+      "time_sec": 0.261798,
+      "cpu_avg_total_pct": 0.0,
+      "cpu_peak_total_pct": 0.0,
+      "cpu_avg_raw_pct": 0.0,
+      "cpu_peak_raw_pct": 0.0,
+      "rss_avg_bytes": 679985152,
+      "rss_peak_bytes": 679985152,
+      "os_peak_bytes": 682663936,
+      "samples": 1,
+      "sample_interval_sec": 0.25
+    },
+    {
+      "stage": "build_passages",
+      "time_sec": 3.829418,
+      "cpu_avg_total_pct": 4.626,
+      "cpu_peak_total_pct": 5.01,
+      "cpu_avg_raw_pct": 92.52,
+      "cpu_peak_raw_pct": 100.2,
+      "rss_avg_bytes": 698561058,
+      "rss_peak_bytes": 701788160,
+      "os_peak_bytes": 705482752,
+      "samples": 15,
+      "sample_interval_sec": 0.25
+    },
+    {
+      "stage": "encode_passages",
+      "time_sec": 317.187111,
+      "cpu_avg_total_pct": 4.881,
+      "cpu_peak_total_pct": 5.625,
+      "cpu_avg_raw_pct": 97.626,
+      "cpu_peak_raw_pct": 112.5,
+      "rss_avg_bytes": 756384230,
+      "rss_peak_bytes": 796467200,
+      "os_peak_bytes": 796532736,
+      "samples": 1246,
+      "sample_interval_sec": 0.25
+    },
+    {
+      "stage": "encode_queries",
+      "time_sec": 16.826176,
+      "cpu_avg_total_pct": 4.802,
+      "cpu_peak_total_pct": 5.31,
+      "cpu_avg_raw_pct": 96.048,
+      "cpu_peak_raw_pct": 106.2,
+      "rss_avg_bytes": 809331308,
+      "rss_peak_bytes": 821334016,
+      "os_peak_bytes": 821465088,
+      "samples": 66,
+      "sample_interval_sec": 0.25
+    },
+    {
+      "stage": "map_relevance",
+      "time_sec": 0.261303,
+      "cpu_avg_total_pct": 0.0,
+      "cpu_peak_total_pct": 0.0,
+      "cpu_avg_raw_pct": 0.0,
+      "cpu_peak_raw_pct": 0.0,
+      "rss_avg_bytes": 821465088,
+      "rss_peak_bytes": 821465088,
+      "os_peak_bytes": 821534720,
+      "samples": 1,
+      "sample_interval_sec": 0.25
+    },
+    {
+      "stage": "retrieve_eval",
+      "time_sec": 0.259697,
+      "cpu_avg_total_pct": 0.0,
+      "cpu_peak_total_pct": 0.0,
+      "cpu_avg_raw_pct": 0.0,
+      "cpu_peak_raw_pct": 0.0,
+      "rss_avg_bytes": 821542912,
+      "rss_peak_bytes": 821542912,
+      "os_peak_bytes": 911429632,
+      "samples": 1,
+      "sample_interval_sec": 0.25
+    }
+  ],
+  "results": {
+    "retriever": {
+      "top_k": 10,
+      "metrics": {
+        "binary": {
+          "bsbc": {
+            "recall@10": 0.040584415584415584,
+            "mrr@10": 0.012626262626262626,
+            "ndcg@10": 0.018982946132906603
+          }
+        }
+      }
+    },
+    "counts": {
+      "pairs": 616,
+      "passages": 2005,
+      "dim": 10000
+    }
+  },
+  "artifacts": {
+    "metrics_csv": "runs\\hyp_randidx_geom\\csv\\h3_stop_true_BSBC_pad_true.csv",
+    "log_file": "runs\\hyp_randidx_geom\\logs\\h3_stop_true_BSBC_pad_true.log",
+    "report_json": "runs\\hyp_randidx_geom\\reports\\h3_stop_true_BSBC_pad_true.json"
+  }
+}

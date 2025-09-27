@@ -1,0 +1,8 @@
+bm25:
+  k1: 1.2
+  b: 0.75
+
+indexing:
+  block_size: 128       # postings block for compression & Block-Max
+  tf_cap: 15            # cap term frequency (BM25 saturates)
+  docnorm_bits: 8       # quantization buckets for BM25 denominator (stored uint8)

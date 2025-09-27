@@ -1,0 +1,8 @@
+# bm25_sketch_scifact.yaml
+bm25:
+  k1: 1.2
+  b: 0.75
+
+indexing:
+  block_size: 128    # postings block size (and for Block-Max)
+  tf_cap: 15         # store tf as 4-bit (cap at 15)

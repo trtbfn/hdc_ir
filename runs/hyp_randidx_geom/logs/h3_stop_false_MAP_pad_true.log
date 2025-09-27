@@ -1,0 +1,9 @@
+2025-09-27 23:46:32,063 | INFO | [STAGE] build_tokenizer | time=0.524s | CPU=2.4/4.7% (raw 47.1/94.3%) | RSS=604.18 MiB/630.02 MiB | OS_peak=635.40 MiB | samples=2 | Δ=0.25s
+2025-09-27 23:46:52,891 | INFO | [STAGE] load_scifact | time=20.824s | CPU=0.1/2.4% (raw 1.8/47.0%) | RSS=630.01 MiB/643.67 MiB | OS_peak=648.55 MiB | samples=79 | Δ=0.25s
+2025-09-27 23:46:53,154 | INFO | [STAGE] init_hv_table | time=0.258s | CPU=0.0/0.0% (raw 0.0/0.0%) | RSS=648.57 MiB/648.57 MiB | OS_peak=657.17 MiB | samples=1 | Δ=0.25s
+2025-09-27 23:46:57,020 | INFO | [STAGE] build_passages | time=3.862s | CPU=4.4/5.3% (raw 88.9/106.2%) | RSS=672.61 MiB/677.94 MiB | OS_peak=679.30 MiB | samples=15 | Δ=0.25s
+2025-09-27 23:48:33,493 | INFO | [STAGE] encode_passages | time=96.467s | CPU=4.9/5.6% (raw 97.7/112.5%) | RSS=718.64 MiB/756.46 MiB | OS_peak=756.59 MiB | samples=379 | Δ=0.25s
+2025-09-27 23:48:38,600 | INFO | [STAGE] encode_queries | time=5.103s | CPU=4.7/5.3% (raw 94.1/106.2%) | RSS=768.15 MiB/777.31 MiB | OS_peak=777.94 MiB | samples=20 | Δ=0.25s
+2025-09-27 23:48:38,866 | INFO | [STAGE] map_relevance | time=0.261s | CPU=0.0/0.0% (raw 0.0/0.0%) | RSS=777.94 MiB/777.94 MiB | OS_peak=778.01 MiB | samples=1 | Δ=0.25s
+2025-09-27 23:48:39,132 | INFO | [STAGE] retrieve_eval | time=0.262s | CPU=0.0/0.0% (raw 0.0/0.0%) | RSS=778.02 MiB/778.02 MiB | OS_peak=871.10 MiB | samples=1 | Δ=0.25s
+2025-09-27 23:48:39,138 | INFO | [REPORT] runs\hyp_randidx_geom\reports\h3_stop_false_MAP_pad_true.json

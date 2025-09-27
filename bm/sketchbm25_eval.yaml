@@ -1,0 +1,45 @@
+
+# sketchbm25_eval.yaml
+# Evaluate a SketchBM25 implementation on BEIR (via bm25s) or local JSONL.
+#
+# Run:
+#   python evaluate_sketchbm25.py --config sketchbm25_eval.yaml
+#   # Example overrides:
+#   python evaluate_sketchbm25.py --config sketchbm25_eval.yaml --set eval.top_k=50 --set model.k=1.6
+
+model_impl:
+  # Path to the single-file script that defines class SketchBM25
+  script_path: "D:/hdc_rust/skbm25_single_file.py"   # <-- CHANGE THIS
+
+model:
+  model_type: "bm25"
+  k: 1.2
+  b: 0.75
+  workers: 8
+  lowercase: true
+  min_token_len: 2
+  stopwords: "default"           # "default" | "/path/to/stopwords.txt" | [] (empty list to disable)
+  sidf_mode: "none"              # "none" | "cms" | "cs"
+  epsilon: 0.01                  # used if sidf_mode != "none"
+  delta: 0.01
+  clamp_idf_nonneg: true
+
+data:
+  # Choose one:
+  source: "beir_bm25s"          # "beir_bm25s" | "local_jsonl"
+  # If using BEIR via bm25s helpers:
+  beir_dataset: "scifact"
+  beir_split: "test"
+  # If using local JSONL files (one doc per line):
+  corpus_path: "/path/to/corpus.jsonl"       # lines: {"_id": "...", "title": "...", "text": "..."}
+  queries_path: "/path/to/queries.jsonl"     # lines: {"_id": "...", "text": "..."}
+  qrels_path: "/path/to/qrels.tsv"           # TSV: qid \t docid \t rel
+  concat_title: true
+
+eval:
+  ks: [1, 3, 5, 10]
+  top_k: 100
+  only_queries_with_rels: true
+
+output:
+  dir: "sketchbm25_eval_out"
