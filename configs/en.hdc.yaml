@@ -1,0 +1,69 @@
+experiment:
+  name: en-hdc
+  lang: en
+  task: retrieval
+
+dataset:
+  source: huggingface
+  id: allenai/scifact
+  name: scifact
+  split: test
+  id_field: id
+  title_field: title
+  text_field: text
+  url_field: url
+  corpus:
+    source: huggingface
+    id: allenai/scifact
+    name: scifact
+    split: corpus
+    id_field: _id
+    title_field: title
+    text_field: text
+    url_field: url
+    preprocess:
+      passage_len: 300
+      stride: 100
+      lowercase: true
+  queries:
+    source: huggingface
+    id: beir/scifact
+    name: scifact
+    split: queries
+    id_field: _id
+    text_field: text
+  preprocess:
+    passage_len: 300
+    stride: 100
+    lowercase: true
+
+index:
+  method: hdc
+  output_index_path: indexes/en/hdc
+  params:
+    dimension: 200000
+    sparsity: 0.015625
+    k_atom: 64
+    seed: 123
+    use_bigrams: true
+    use_trigrams: true
+    weight_alpha_uni: 1.2
+    weight_alpha_bi: 1.6
+    weight_alpha_tri: 1.8
+    weight_Rmax: 4
+    sdr_cache_size: 500000
+    enc_workers: 8
+
+retriever:
+  top_k: 10
+  metrics: ["recall@10", "ndcg@10", "mrr@10"]
+
+efficiency:
+  measure_p95_latency: true
+  measure_build_time_docs_per_sec: true
+  report_index_size_gb: true
+
+output:
+  run_dir: runs/en/hdc
+  results_path: runs/en/hdc/retrieval.json
+
